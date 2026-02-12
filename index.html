@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine?</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Add this CSS for the bounce */
+    @keyframes bounce {
+      0% { transform: translateY(0); }
+      30% { transform: translateY(-10px); }
+      60% { transform: translateY(0); }
+      100% { transform: translateY(-5px); }
+    }
+
+    .bounce {
+      animation: bounce 0.3s;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="intro">
+    <h1 id="heyy">heyyy <img src="bear.png" alt="cute bear" class="emoji" /></h1>
+    <button id="mysteryBtn" class="hidden">???</button>
+  </div>
+
+  <div class="container hidden" id="valentine">
+    <h1>Will you be my Valentine?</h1>
+    <div class="buttons">
+      <button id="yes">Yes 💕</button>
+      <button id="no">No 💔💔💔</button>
+    </div>
+    <img src="heart.png" alt="cute hearts" class="hearts" />
+  </div>
+
+  <script>
+    const mysteryBtn = document.getElementById("mysteryBtn");
+    const intro = document.getElementById("intro");
+    const valentine = document.getElementById("valentine");
+
+    window.onload = () => {
+      const noBtn = document.getElementById("no");
+      const yesBtn = document.getElementById("yes");
+
+      // show ??? button after 2 seconds
+      setTimeout(() => {
+        mysteryBtn.classList.remove("hidden");
+      }, 2000);
+
+      // when ??? clicked → switch screens
+      mysteryBtn.addEventListener("click", () => {
+        intro.classList.add("fade-out");
+        setTimeout(() => {
+          intro.style.display = "none";
+          valentine.classList.remove("hidden");
+          valentine.classList.add("fade-in");
+        }, 600);
+      });
+
+      // running "No" button with bounce (desktop + mobile)
+      function moveNoButton() {
+        // add bounce animation
+        noBtn.classList.add("bounce");
+        setTimeout(() => noBtn.classList.remove("bounce"), 300);
+
+        // calculate new position
+        const btnWidth = noBtn.offsetWidth;
+        const btnHeight = noBtn.offsetHeight;
+        const maxX = window.innerWidth - btnWidth - 20;
+        const maxY = window.innerHeight - btnHeight - 20;
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.position = "fixed";
+        noBtn.style.left = `${x}px`;
+        noBtn.style.top = `${y}px`;
+        noBtn.style.transition = "all 0.3s ease";
+      }
+
+      // Desktop: hover triggers movement
+      noBtn.addEventListener("mouseenter", moveNoButton);
+
+      // Mobile: tap triggers movement
+      noBtn.addEventListener("touchstart", moveNoButton);
+
+      // when Yes clicked
+      yesBtn.addEventListener("click", () => {
+        document.body.innerHTML = `
+          <div class="container fade-in">
+            <h1>good. </h1>
+            <p>(yayyyy)!</p>
+            <img src="cat.png" alt="kitty" class="hearts" />
+          </div>`;
+      });
+    };
+  </script>
+</body>
+</html>
